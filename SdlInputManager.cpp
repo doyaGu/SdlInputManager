@@ -347,9 +347,8 @@ void SdlInputManager::GetMousePosition(Vx2DVector &oPosition, CKBOOL iAbsolute)
         CKRenderContext *rc = m_Context->GetPlayerRenderContext();
         if (rc)
         {
-            VxRect rect;
-            rc->GetWindowRect(rect, TRUE);
-            oPosition.Set(m_Mouse.m_Position.x - rect.left, m_Mouse.m_Position.y - rect.top);
+            oPosition = m_Mouse.m_Position;
+            rc->ScreenToClient(&oPosition);
         }
         else
         {
