@@ -333,9 +333,9 @@ void SdlInputManager::GetMouseButtonsState(CKBYTE *oStates)
 
 void SdlInputManager::GetMousePosition(Vx2DVector &oPosition, CKBOOL iAbsolute)
 {
-#ifdef __EMSCRIPTEN__
-    // The canvas is the game's entire screen. SDL's global cursor is in page
-    // CSS coordinates, including the toolbar and margins outside the canvas.
+#if defined(__EMSCRIPTEN__) || defined(__ANDROID__)
+    // A canvas or embedded Surface supplies its own pointer coordinates.
+    // The desktop cursor cannot identify the active touch in either case.
     if (iAbsolute && m_InputWindow) {
         int x = 0, y = 0;
         if (auto *window = SDL_GetWindowFromID(m_InputWindow))
